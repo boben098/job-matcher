@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-dot active">1</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">2</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">3</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">4</view>
+  </view>
+
+  <view class="step-title">你的实践经历</view>
+  <view class="step-subtitle">点击标签帮你回忆经历，然后在输入框补充细节描述，至少填写一个板块即可继续</view>
+
+  <view wx:for="{{categories}}" wx:key="id" class="exp-category">
+    <view class="exp-cat-header">
+      <text class="exp-cat-icon">{{item.icon}}</text>
+      <text class="exp-cat-name">{{item.name}}</text>
+    </view>
+    <view class="exp-cat-hint">{{item.hint}}</view>
+
+    <view class="tag-grid">
+      <view
+        wx:for="{{item.presetTags}}"
+        wx:for-item="tag"
+        wx:key="id"
+        class="tag-item {{item.selectedPresets.indexOf(tag.id) >= 0 ? 'selected' : ''}}"
+        bindtap="togglePreset"
+        data-cat="{{item.id}}"
+        data-tag="{{tag.id}}"
+      >{{tag.name}}</view>
+    </view>
+
+    <view class="exp-custom-hint">选项里没有你做过的？没关系，你可以在下方自定义输入你的个人经历</view>
+
+    <view class="custom-tag-list" wx:if="{{item.customTexts.length > 0}}">
+      <view class="custom-tag" wx:for="{{item.customTexts}}" wx:for-item="ct" wx:key="*this">
+        <text>{{ct}}</text>
+        <text class="remove" bindtap="removeCustomText" data-cat="{{item.id}}" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+
+    <textarea
+      class="custom-textarea"
+      placeholder="{{item.customPlaceholder}}"
+      value="{{item.textInput}}"
+      bindinput="onTextInput"
+      data-cat="{{item.id}}"
+      auto-height
+    />
+    <view style="margin-top: 16rpx;">
+      <button class="add-btn {{item.textInput ? '' : 'add-btn-disabled'}}" bindtap="addCustomText" data-cat="{{item.id}}" disabled="{{!item.textInput}}">添加</button>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="prev-btn" bindtap="goPrev">上一步</button>
+    <button class="next-btn {{canNext ? '' : 'next-btn-disabled'}}" bindtap="goNext" disabled="{{!canNext}}">下一步</button>
+  </view>
+</view>

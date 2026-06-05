@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/major/major",
+    "pages/interests/interests",
+    "pages/experience/experience",
+    "pages/grade/grade",
+    "pages/results/results"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#6B4FA0",
+    "navigationBarTitleText": "岗位方向匹配器",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F8F7FC"
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

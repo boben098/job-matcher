@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-dot active">1</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">2</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">3</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">4</view>
+  </view>
+
+  <view class="step-title">你感兴趣的方向</view>
+  <view class="step-subtitle">选择你感兴趣的技能方向，可多选</view>
+
+  <view class="tag-grid">
+    <view
+      wx:for="{{interestTags}}"
+      wx:key="id"
+      class="tag-item {{selectedInterests.indexOf(item.id) >= 0 ? 'selected' : ''}}"
+      bindtap="toggleInterest"
+      data-id="{{item.id}}"
+    >{{item.name}}</view>
+  </view>
+
+  <view class="custom-area">
+    <view class="section-label">还有其他兴趣？自定义输入</view>
+    <view class="custom-input-row">
+      <input class="custom-input" placeholder="例如：摄影、手账、视频剪辑..." value="{{customInput}}" bindinput="onCustomInput" confirm-type="done" />
+      <button class="add-btn {{customInput ? '' : 'add-btn-disabled'}}" bindtap="addCustomInterest" disabled="{{!customInput}}">添加</button>
+    </view>
+    <view class="custom-tag-list" wx:if="{{customInterests.length > 0}}">
+      <view class="custom-tag" wx:for="{{customInterests}}" wx:key="*this">
+        <text>{{item}}</text>
+        <text class="remove" bindtap="removeCustomInterest" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="prev-btn" bindtap="goPrev">上一步</button>
+    <button class="next-btn {{canNext ? '' : 'next-btn-disabled'}}" bindtap="goNext" disabled="{{!canNext}}">下一步</button>
+  </view>
+</view>

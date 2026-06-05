@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-dot active">1</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">2</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">3</view>
+    <view class="progress-line active"></view>
+    <view class="progress-dot active">4</view>
+  </view>
+
+  <view class="step-title">你目前是几年级？</view>
+  <view class="step-subtitle">不同年级给你不同的行动建议</view>
+
+  <view class="grade-options">
+    <view
+      wx:for="{{gradeOptions}}"
+      wx:key="id"
+      class="grade-option {{selectedGrade === item.id ? 'selected' : ''}}"
+      bindtap="selectGrade"
+      data-id="{{item.id}}"
+    >
+      <view class="grade-radio {{selectedGrade === item.id ? 'checked' : ''}}"></view>
+      <text class="grade-label">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="prev-btn" bindtap="goPrev">上一步</button>
+    <button class="next-btn {{selectedGrade ? '' : 'next-btn-disabled'}}" bindtap="goNext" disabled="{{!selectedGrade}}">查看匹配结果</button>
+  </view>
+</view>

@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="results-title">{{majorName}}的匹配结果</view>
+  <view class="results-subtitle" wx:if="{{totalCount > 0}}">为你找到 {{totalCount}} 个适合的岗位方向</view>
+  <view class="results-subtitle" wx:else>暂未找到匹配结果</view>
+
+  <!-- Rule-based qualified results -->
+  <view wx:for="{{qualifiedResults}}" wx:key="job.id" class="result-card {{item.isCrossMajor ? 'cross-major' : ''}}">
+    <view class="result-header">
+      <view class="result-rank">{{index + 1}}</view>
+      <text class="result-job-name">{{item.job.name}}</text>
+      <text class="cross-major-badge" wx:if="{{item.isCrossMajor}}">跨专业可尝试</text>
+      <text class="cross-major-badge" wx:if="{{item.isCustomMajor}}" style="background:#E8F5F9;color:#0077B6">自定义专业</text>
+    </view>
+
+    <view class="match-score">
+      <view class="match-bar">
+        <view class="match-fill {{item.isCrossMajor ? 'cross-major' : ''}}" style="width: {{item.matchPercent}}%"></view>
+      </view>
+      <text class="match-text {{item.isCrossMajor ? 'cross-major' : ''}}">{{item.matchPercent}}% 匹配</text>
+    </view>
+
+    <view class="result-desc">{{item.job.description}}</view>
+
+    <view class="result-section">
+      <view class="result-section-label">核心技能</view>
+      <view class="result-skills">
+        <text
+          wx:for="{{item.job.keySkills}}"
+          wx:for-item="skill"
+          wx:key="*this"
+          class="skill-tag {{item.matchDetails.gapItems.indexOf(skill) >= 0 ? 'skill-gap' : ''}}"
+        >{{skill}}{{item.matchDetails.gapItems.indexOf(skill) >= 0 ? ' ⚠' : ''}}</text>
+      </view>
+    </view>
+
+    <view class="result-section" wx:if="{{item.matchDetails.interestTagNames.length > 0 || item.matchDetails.expTagNames.length > 0 || item.matchDetails.customInterests.length > 0 || item.matchDetails.customExperiences.length > 0}}">
+      <view class="result-section-label">你的匹配优势</view>
+      <view class="result-skills">
+        <text wx:for="{{item.matchDetails.interestTagNames}}" wx:for-item="t" wx:key="*this" class="skill-tag" style="background:#EDE8F5;color:#6B4FA0">{{t}}</text>
+        <text wx:for="{{item.matchDetails.expTagNames}}" wx:for-item="t" wx:key="*this" class="skill-tag" style="background:#E1F5EE;color:#0F6E56">{{t}}</text>
+        <text wx:for="{{item.matchDetails.customInterests}}" wx:for-item="t" wx:key="*this" class="skill-tag" style="background:#FFF3E0;color:#C77C00">{{t}}</text>
+        <text wx:for="{{item.matchDetails.customExperiences}}" wx:for-item="t" wx:key="*this" class="skill-tag" style="background:#FFF3E0;color:#C77C00">{{t}}</text>
+      </view>
+    </view>
+
+    <view class="result-section" wx:if="{{item.matchDetails.gapItems.length > 0 && item.missPercent > 15}}">
+      <view class="result-section-label">待补强的方向</view>
+      <view class="gap-summary">你与该岗位的匹配差距主要在：<text style="font-weight:bold">{{item.matchDetails.gapItems.join('、')}}</text></view>
+      <view class="gap-advice">{{item.gapAdvice}}</view>
+    </view>
+
+    <view class="result-section">
+      <view class="result-section-label">推荐实习</view>
+      <view class="result-internship">
+        <text style="font-weight:bold">{{item.job.internshipType}}</text>
+        <text>\n{{item.job.internshipFocus}}</text>
+      </view>
+    </view>
+
+    <view class="result-section">
+      <view class="result-section-label">{{gradeName}}行动建议</view>
+      <view class="result-grade-advice">{{item.job.gradeAdvice[grade]}}</view>
+    </view>
+  </view>
+
+  <!-- AI Deep Analysis Section -->
+  <view class="ai-section" wx:if="{{aiLoading || aiAnalysis}}">
+    <view class="ai-header">
+      <text class="ai-icon">🤖</text>
+      <text class="ai-title">AI 深度分析</text>
+    </view>
+    <view class="ai-loading" wx:if="{{aiLoading}}">
+      <text>正在分析你的经历，生成个性化推荐...</text>
+    </view>
+    <view class="ai-content" wx:if="{{aiAnalysis}}">{{aiAnalysis}}</view>
+  </view>
+
+  <!-- Deep analysis results -->
+  <view class="deep-analysis-divider" wx:if="{{deepResults.length > 0}}">🔍 基于你的经历深度分析，这些方向也值得关注</view>
+  <view wx:for="{{deepResults}}" wx:key="job.id" class="result-card deep-analysis">
+    <view class="result-header">
+      <view class="result-rank" style="background:#FF9800">{{qualifiedResults.length + index + 1}}</view>
+      <text class="result-job-name">{{item.job.name}}</text>
+      <text class="cross-major-badge" style="background:#FFF3E0;color:#E65100">潜力方向</text>
+    </view>
+    <view class="result-desc">{{item.job.description}}</view>
+    <view class="result-section">
+      <view class="result-section-label">关键词命中</view>
+      <view class="result-skills">
+        <text wx:for="{{item.matchedKeywords}}" wx:for-item="k" wx:key="*this" class="skill-tag" style="background:#FFF3E0;color:#E65100">{{k}}</text>
+      </view>
+    </view>
+    <view class="result-section">
+      <view class="result-section-label">核心技能</view>
+      <view class="result-skills">
+        <text wx:for="{{item.job.keySkills}}" wx:for-item="s" wx:key="*this" class="skill-tag skill-gap">{{s}} ⚠</text>
+      </view>
+    </view>
+    <view class="result-section">
+      <view class="result-section-label">补强建议</view>
+      <view class="gap-advice">{{item.gapAdvice}}</view>
+    </view>
+    <view class="result-section">
+      <view class="result-section-label">推荐实习</view>
+      <view class="result-internship">
+        <text style="font-weight:bold">{{item.job.internshipType}}</text>
+        <text>\n{{item.job.internshipFocus}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- CTA -->
+  <view class="cta-section">
+    <view class="cta-title">知道了方向，简历写不出来？</view>
+    <view class="cta-desc">专业简历修改 & 面试辅导，助你拿下心仪offer</view>
+    <button class="cta-btn" open-type="contact">立即咨询</button>
+  </view>
+
+  <button class="restart-btn" bindtap="restart">重新测试</button>
+</view>

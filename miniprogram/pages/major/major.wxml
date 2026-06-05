@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="progress-bar">
+    <view class="progress-dot active">1</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">2</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">3</view>
+    <view class="progress-line"></view>
+    <view class="progress-dot">4</view>
+  </view>
+
+  <view class="step-title">你的专业是什么？</view>
+  <view class="step-subtitle">选择或输入你的专业，帮你找到匹配的岗位方向</view>
+
+  <view class="section-label">选择专业</view>
+  <picker mode="selector" range="{{majorNames}}" bindchange="onMajorPick">
+    <view class="picker-btn">
+      <text class="{{selectedMajor ? '' : 'placeholder'}}">{{selectedMajorName || '请选择你的专业'}}</text>
+      <text class="arrow">▼</text>
+    </view>
+  </picker>
+
+  <view class="custom-area">
+    <view class="section-label">没找到？自定义输入</view>
+    <view class="custom-input-row">
+      <input class="custom-input" placeholder="例如：新媒体艺术、数字出版..." value="{{customMajorInput}}" bindinput="onCustomMajorInput" confirm-type="done" />
+      <button class="add-btn {{customMajorInput ? '' : 'add-btn-disabled'}}" bindtap="addCustomMajor" disabled="{{!customMajorInput}}">添加</button>
+    </view>
+    <view class="custom-tag-list" wx:if="{{customMajor}}">
+      <view class="custom-tag">
+        <text>{{customMajor}}</text>
+        <text class="remove" bindtap="removeCustomMajor">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="next-btn {{canNext ? '' : 'next-btn-disabled'}}" bindtap="goNext" disabled="{{!canNext}}">下一步</button>
+  </view>
+</view>
